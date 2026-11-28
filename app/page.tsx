@@ -1,8 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { SiteImage } from '@/components/site-image'
-import { ServiceCoverage } from '@/components/service-coverage'
 import { useEffect, useState } from 'react'
 
 declare global {
@@ -204,7 +202,7 @@ export default function Page() {
         <div>VISAKHAPATNAM · ANDHRA PRADESH</div>
 
         <div className="utility-right">
-          <span>Prasad Enterprises</span>
+          <span>30-year warranty</span>
           <span className="utility-dot" />
           <a href="tel:+917013378477">
             +91 70133 78477
@@ -219,7 +217,7 @@ export default function Page() {
           href="#top"
           aria-label="Vizag Invisible Grills home"
         >
-          <SiteImage
+          <img
             className="brand-mark"
             src="/images/prasad-enterprises-logo.png"
             alt="Vizag Invisible Grills"
@@ -254,6 +252,13 @@ export default function Page() {
             onClick={() => setMenuOpen(false)}
           >
             Invisible grills
+          </Link>
+
+          <Link
+            href="/crystal-doors"
+            onClick={() => setMenuOpen(false)}
+          >
+            Crystal doors
           </Link>
 
           <Link
@@ -316,7 +321,7 @@ export default function Page() {
             aria-hidden="true"
           >
             {heroSlides.map((slide, index) => (
-              <SiteImage
+              <img
                 key={slide.title}
                 className={
                   index === heroIndex
@@ -325,9 +330,6 @@ export default function Page() {
                 }
                 src={slide.image}
                 alt={slide.title}
-                sizes="100vw"
-                loading={index === 0 ? 'eager' : 'lazy'}
-                fetchPriority={index === 0 ? 'high' : 'auto'}
               />
             ))}
           </div>
@@ -345,15 +347,15 @@ export default function Page() {
           </div>
 
           <h1>
-            Invisible grills.
+            Safety that
             <br />
-            <em>Open views.</em>
+            <em>disappears.</em>
           </h1>
 
           <p>
-            Prasad Enterprises installs invisible grills, cloth drying hangers
-            and safety nets in Visakhapatnam and across Andhra Pradesh.
-            Share your location for a site visit and quote.
+            Invisible grills that protect your home without putting a frame
+            around your view. Designed, installed and supported locally in
+            Visakhapatnam.
           </p>
 
           <div className="hero-actions">
@@ -544,7 +546,7 @@ export default function Page() {
 
             <div className="reveal-after-pane">
 
-              <SiteImage
+              <img
                 className="reveal-image reveal-after"
                 src="/images/home/before-grill.jpg"
                 alt="Balcony before installation with bulky visible metal bars"
@@ -564,7 +566,7 @@ export default function Page() {
               }}
             >
 
-              <SiteImage
+              <img
                 className="reveal-image"
                 src="/images/home/after-grill.jpg"
                 alt="Balcony after installation with discreet invisible safety cables"
@@ -680,7 +682,7 @@ export default function Page() {
 
           <article className="solution-card image-card">
 
-            <SiteImage
+            <img
               src="/images/image copy.png"
               alt="Safety net and invisible grill installation across a balcony"
             />
@@ -781,7 +783,7 @@ export default function Page() {
 
         <div className="ig-showcase-media cloth-showcase-media">
 
-          <SiteImage
+          <img
             src="/images/cloth-hangers/wall-mount.png"
             alt="Cloth hanger installation in a tidy modern home"
           />
@@ -852,7 +854,7 @@ export default function Page() {
 
         <div className="ig-showcase-media">
 
-          <SiteImage
+          <img
             src="/images/invisible-grills-reference.png"
             alt="Invisible grill installation reference in a modern balcony"
           />
@@ -873,6 +875,69 @@ export default function Page() {
 
       </section>
 
+      {/* CRYSTAL DOORS */}
+      <section
+        className="invisible-grills-showcase section-pad"
+        id="crystal-doors"
+      >
+        <div className="ig-showcase-copy">
+          <div className="section-kicker">
+            CRYSTAL DOORS
+          </div>
+
+          <div className="ig-big-number">
+            03
+          </div>
+
+          <h2>
+            Let the light in.
+            <br />
+            <em>Keep the view open.</em>
+          </h2>
+
+          <p>
+            Add a clean, contemporary finish to your home with Crystal
+            Doors. Their clear glass look helps keep rooms bright while
+            creating a graceful transition between spaces.
+          </p>
+
+          <div className="ig-showcase-actions">
+            <a
+              className="button button-saffron"
+              href="#contact"
+            >
+              Ask about Crystal Doors
+              <Arrow />
+            </a>
+
+            <Link
+              className="text-link"
+              href="/crystal-doors"
+            >
+              Explore Crystal Doors
+              <Arrow />
+            </Link>
+          </div>
+        </div>
+
+        <div className="ig-showcase-media">
+          <img
+            src="/images/crystal-doors-installation.png"
+            alt="Crystal door installation with clear vertical panels in a modern interior"
+          />
+
+          <div className="ig-media-label">
+            <span>
+              CRYSTAL DOORS
+            </span>
+
+            <small>
+              A bright, modern finish for your home
+            </small>
+          </div>
+        </div>
+      </section>
+
      
 {/* IRON GRILLS */}
 <section className="invisible-grills-showcase section-pad">
@@ -882,7 +947,7 @@ export default function Page() {
     </div>
 
     <div className="ig-big-number">
-      03
+      04
     </div>
 
     <h2>
@@ -918,7 +983,7 @@ export default function Page() {
   </div>
 
   <div className="ig-showcase-media">
-    <SiteImage
+    <img
       src="/images/IronGrills.png"
       alt="Iron grill installation for a modern home"
     />
@@ -942,7 +1007,7 @@ export default function Page() {
      Weather protection for homes and vehicles
     </div>
 
-    <div className="ig-big-number">04</div>
+    <div className="ig-big-number">05</div>
 
     <h2>
       All-weather protection
@@ -971,7 +1036,7 @@ export default function Page() {
   </div>
 
   <div className="ig-showcase-media shields-showcase-media">
-    <SiteImage
+    <img
       src="/images/Sheid.png"
       alt="Rain protection shields installed over a home balcony and a residential parking area"
     />
@@ -994,7 +1059,7 @@ export default function Page() {
       SHOE RACKS
     </div>
 
-    <div className="ig-big-number">05</div>
+    <div className="ig-big-number">06</div>
 
     <h2>
       A place for every pair.
@@ -1024,7 +1089,7 @@ export default function Page() {
   </div>
 
   <div className="ig-showcase-media shoe-racks-showcase-media">
-    <SiteImage
+    <img
       src="/images/Shoeracks.png"
       alt="Modern shoe rack providing organised footwear storage in a home"
     />
@@ -1049,7 +1114,7 @@ export default function Page() {
           </div>
 
          <div className="ig-big-number">
-      06
+      07
     </div>
 
           <h2>
@@ -1088,7 +1153,7 @@ export default function Page() {
 
         <div className="cricket-video">
 
-          <SiteImage
+          <img
             src="/images/cricket-nets.jpeg"
             alt="Cricket net practice facility"
           />
@@ -1306,7 +1371,7 @@ export default function Page() {
 
                   <div className="project-window-image">
 
-                    <SiteImage
+                    <img
                       src={project.image}
                       alt={project.title}
                     />
@@ -1378,7 +1443,7 @@ export default function Page() {
             ←
           </button>
 
-          <SiteImage
+          <img
             src={projects[selectedProject].image}
             alt={projects[selectedProject].title}
             onClick={(event) =>
@@ -1473,8 +1538,6 @@ export default function Page() {
         </div>
 
       </section>
-
-      <ServiceCoverage />
 
       {/* FAQ */}
       <section className="faq section-pad">
@@ -1610,18 +1673,13 @@ export default function Page() {
               formData.get('space') ?? ''
             ).trim()
 
-            const location = String(formData.get('location') ?? '').trim()
-            const pincode = String(formData.get('pincode') ?? '').trim()
-
             const message = [
-              'Hello Prasad Enterprises,',
+              'Hello Vizag Invisible Grills,',
               '',
               'I would like to request a free quote.',
               '',
               `Name: ${name}`,
               `Phone: ${phone}`,
-              `Town / district: ${location || 'Not specified'}`,
-              `PIN code: ${pincode || 'Not specified'}`,
               `What are you protecting?: ${
                 space || 'Not specified'
               }`,
@@ -1731,14 +1789,6 @@ export default function Page() {
               </label>
 
               <label>
-                Town / district in Andhra Pradesh
-                <input name="location" autoComplete="address-level2" placeholder="Your town or village and district" />
-              </label>
-              <label>
-                PIN code
-                <input name="pincode" inputMode="numeric" autoComplete="postal-code" pattern="[1-9][0-9]{5}" maxLength={6} title="Enter a six-digit Indian PIN code" placeholder="Six-digit PIN code" />
-              </label>
-              <label>
 
                 What are you protecting?
 
@@ -1772,10 +1822,6 @@ export default function Page() {
 
                   <option>
                     Cricket net
-                  </option>
-
-                  <option>
-                    Cloth drying hangers
                   </option>
 
                   <option>
@@ -1816,7 +1862,7 @@ export default function Page() {
           className="floating-social"
         >
 
-          <SiteImage
+          <img
             src="/images/home/whatsapp.png"
             alt="WhatsApp"
           />
@@ -1835,7 +1881,7 @@ export default function Page() {
           className="floating-social"
         >
 
-          <SiteImage
+          <img
             src="/images/home/insta.png"
             alt="Instagram"
           />
@@ -1854,7 +1900,7 @@ export default function Page() {
           className="floating-social"
         >
 
-          <SiteImage
+          <img
             src="/images/home/facebook.png"
             alt="Facebook"
           />
@@ -1881,7 +1927,7 @@ export default function Page() {
                 href="#top"
               >
 
-                <SiteImage
+                <img
                   className="brand-mark"
                   src="/images/prasad-enterprises-logo.png"
                   alt="Vizag Invisible Grills"
@@ -1904,7 +1950,7 @@ export default function Page() {
 
               <p>
                 Premium invisible grills, safety nets and smart protection solutions
-                installed by Prasad Enterprises across Andhra Pradesh.
+                designed for homes and spaces across Visakhapatnam.
               </p>
 
               <a
@@ -1969,8 +2015,6 @@ export default function Page() {
                 Projects
               </a>
 
-              <Link href="/service-areas">Service areas</Link>
-
               <a href="#contact">
                 Contact
               </a>
@@ -1987,6 +2031,10 @@ export default function Page() {
                 Invisible grills
               </Link>
 
+              <Link href="/crystal-doors">
+                Crystal doors
+              </Link>
+
               <Link href="/cricket-nets">
                 Cricket nets
               </Link>
@@ -1995,10 +2043,9 @@ export default function Page() {
                 Cloth hangers
               </Link>
 
-              <Link href="/pigeon-safety-nets">
+              <a href="#contact">
                 Pigeon safety nets
-              </Link>
-              <Link href="/balcony-safety-nets">Balcony safety nets</Link>
+              </a>
 
             </div>
 
@@ -2017,7 +2064,7 @@ export default function Page() {
               </span>
 
               <span>
-                Prasad Enterprises · Serving Andhra Pradesh
+                Serving homes across Vizag
               </span>
 
             </div>
@@ -2027,11 +2074,11 @@ export default function Page() {
           <div className="footer-bottom">
 
             <span>
-              © 2026 Prasad Enterprises
+              © 2026 Vizag Invisible Grills
             </span>
 
             <span>
-              SERVING ANDHRA PRADESH
+              30-YEAR WARRANTY · VISAKHAPATNAM
             </span>
 
             <span>
