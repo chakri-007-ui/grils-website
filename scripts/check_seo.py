@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 DOMAIN = 'https://www.invisiblegrillsinvishakhapatnam.com'
 ROUTES = ['/', '/invisible-grills', '/cloth-hangers', '/cricket-nets',
-          '/Iron-grills', '/shields', '/shoe-racks', '/service-areas', '/balcony-safety-nets', '/pigeon-safety-nets']
+          '/crystal-doors', '/Iron-grills', '/shields', '/shoe-racks', '/service-areas', '/balcony-safety-nets', '/pigeon-safety-nets']
 BUILD = Path(__file__).resolve().parents[1] / '.next/server/app'
 
 
@@ -75,6 +75,9 @@ for route in ROUTES:
     assert all('alt' in im for im in page.images), route
     business = next(s for s in page.schemas if s.get('@type') == 'HomeAndConstructionBusiness')
     assert business['name'] == 'Prasad Enterprises', route
+    assert business['openingHoursSpecification']['opens'] == '00:00', route
+    assert business['openingHoursSpecification']['closes'] == '23:59', route
+    assert len(business['openingHoursSpecification']['dayOfWeek']) == 7, route
     assert business['address']['postalCode'] == '530045', route
     assert business['address']['streetAddress'] == 'NTR Statue, NTR Marg, Sagar Nagar, Endada', route
     assert business['hasMap'] == 'https://www.google.com/maps/place/Vizag+Invisible+Grills/data=!4m2!3m1!1s0x0:0xb9c4fc2ddfd36de2', route
@@ -90,4 +93,4 @@ urls = [node.text for node in xml.findall('{*}url/{*}loc')]
 assert sorted(urls) == sorted(DOMAIN + route for route in ROUTES), urls
 robots = (BUILD / 'robots.txt.body').read_text(encoding='utf-8')
 assert 'Allow: /' in robots and f'Sitemap: {DOMAIN}/sitemap.xml' in robots
-print('PASS sitemap and robots: all ten canonical URLs included')
+print(f'PASS sitemap and robots: all {len(ROUTES)} canonical URLs included')

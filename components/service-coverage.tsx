@@ -9,6 +9,7 @@ export function ServiceCoverage() {
         <h2 id="service-coverage-title">Installation across Andhra Pradesh</h2>
         <p>Based in Visakhapatnam (Vizag), Prasad Enterprises installs invisible grills, ceiling and wall-mounted cloth hangers, and safety nets across Andhra Pradesh.</p>
         <p><strong>Our location:</strong> {businessAddress}.</p>
+        <p><strong>Opening hours:</strong> Open 24 hours, every day.</p>
         <p>Share your town, six-digit PIN code, measurements and photos of the space. Our team will confirm a site visit, installation schedule and quotation for your location.</p>
       </div>
       <div className="coverage-links">

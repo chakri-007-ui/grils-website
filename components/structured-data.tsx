@@ -14,6 +14,13 @@ export function BusinessData() {
     url: site.url,
     logo: `${site.url}/images/prasad-enterprises-logo.png`,
     telephone: site.phone,
+    email: 'prasadenterprises1431@gmail.com',
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '00:00',
+      closes: '23:59',
+    },
     address: { '@type': 'PostalAddress', ...site.address },
     hasMap: site.maps,
     areaServed: { '@type': 'State', name: 'Andhra Pradesh', containedInPlace: { '@type': 'Country', name: 'India' } },
@@ -43,5 +50,18 @@ export function ServiceData({ path, name }: { path: PagePath; name: string }) {
         ],
       },
     ],
+  }} />
+}
+
+export function WebsiteData() {
+  return <StructuredData data={{
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    name: 'Vizag Invisible Grills',
+    alternateName: site.name,
+    url: `${site.url}/`,
+    inLanguage: 'en-IN',
+    publisher: { '@id': `${site.url}/#business` },
   }} />
 }

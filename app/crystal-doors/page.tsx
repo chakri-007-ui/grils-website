@@ -1,11 +1,10 @@
 import Link from 'next/link'
-import type { Metadata } from 'next'
+import { pageMetadata } from '@/lib/seo'
+import { ServiceData } from '@/components/structured-data'
+import { ServiceCoverage } from '@/components/service-coverage'
+import { SiteImage } from '@/components/site-image'
 
-export const metadata: Metadata = {
-  title: 'Crystal Doors | Vizag Invisible Grills',
-  description:
-    'Explore Crystal Doors for bright, contemporary interiors in Visakhapatnam. View the installation and discuss a layout for your home.',
-}
+export const metadata = pageMetadata('/crystal-doors')
 
 function Arrow() {
   return <span aria-hidden="true">↗</span>
@@ -14,9 +13,10 @@ function Arrow() {
 export default function CrystalDoorsPage() {
   return (
     <main className="details-page crystal-doors-page">
+      <ServiceData path="/crystal-doors" name="Crystal doors" />
       <header className="site-header">
         <Link className="brand" href="/" aria-label="Vizag Invisible Grills home">
-          <img
+          <SiteImage
             className="brand-mark"
             src="/images/prasad-enterprises-logo.png"
             alt="Vizag Invisible Grills"
@@ -38,6 +38,7 @@ export default function CrystalDoorsPage() {
           Get a free quote <Arrow />
         </Link>
       </header>
+      <nav className="coverage-breadcrumb section-pad" aria-label="Breadcrumb"><Link href="/">Home</Link> / <span aria-current="page">Crystal doors</span></nav>
 
       <section className="details-hero scroll-reveal">
         <div className="details-hero-pattern" />
@@ -92,7 +93,7 @@ export default function CrystalDoorsPage() {
 
       <section className="feature-split section-pad scroll-reveal" id="design">
         <div className="feature-split-image">
-          <img
+          <SiteImage
             src="/images/crystal-doors-installation.png"
             alt="Crystal door installation with clear vertical panels in a modern home"
           />
@@ -187,7 +188,7 @@ export default function CrystalDoorsPage() {
 
       <footer className="details-footer">
         <Link className="brand" href="/">
-          <img
+          <SiteImage
             className="brand-mark"
             src="/images/prasad-enterprises-logo.png"
             alt="Vizag Invisible Grills"
@@ -204,6 +205,7 @@ export default function CrystalDoorsPage() {
       <div className="site-copyright-bar">
         © 2026 Vizag Invisible Grills · All rights reserved.
       </div>
+    <ServiceCoverage />
     </main>
   )
 }

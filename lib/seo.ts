@@ -32,6 +32,10 @@ export const pages = {
     title: 'Cloth Drying Hangers in Visakhapatnam',
     description: 'Ceiling-mounted and wall-mounted cloth drying hangers for balconies and utility rooms. Prasad Enterprises provides installation across Andhra Pradesh. Get a quote.',
   },
+  '/crystal-doors': {
+    title: 'Crystal Doors in Visakhapatnam',
+    description: 'Crystal door installations for homes in Visakhapatnam. Discuss your opening, layout and finish with Prasad Enterprises in Sagarnagar. Request a free quote.',
+  },
   '/cricket-nets': {
     title: 'Cricket Net Installation in Visakhapatnam',
     description: 'Cricket practice nets and enclosures for homes, schools and sports spaces. Contact Prasad Enterprises for installation in Visakhapatnam and across Andhra Pradesh.',

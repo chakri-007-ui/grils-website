@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "check:seo": "python scripts/check_seo.py",
     "start": "next start"
   },
   "dependencies": {
