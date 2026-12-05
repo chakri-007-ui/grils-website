@@ -1,11 +1,10 @@
 import Link from 'next/link'
-import { InstallationGuide } from '@/components/installation-guide'
-import { SiteImage } from '@/components/site-image'
-import { pageMetadata } from '@/lib/seo'
-import { ServiceData } from '@/components/structured-data'
-import { ServiceCoverage } from '@/components/service-coverage'
+import type { Metadata } from 'next'
 
-export const metadata = pageMetadata('/cloth-hangers')
+export const metadata: Metadata = {
+  title: 'Cloth Hangers | Vizag Invisible Grills',
+  description: 'Smart and space-saving cloth hanger solutions for homes, apartments and service spaces in Visakhapatnam.',
+}
 
 function Arrow() {
   return <span aria-hidden="true">↗</span>
@@ -34,12 +33,35 @@ const mountOptions = [
   },
 ]
 
+const installationPhotos = [
+  {
+    number: '01',
+    title: 'Ceiling-mount system',
+    copy: 'A practical overhead drying layout for balcony spaces.',
+    image: '/images/home/hero-cloth-hanger.jpg',
+    alt: 'Ceiling-mounted cloth hanger installed on a balcony',
+  },
+  {
+    number: '02',
+    title: 'Balcony installation',
+    copy: 'A ceiling drying rack fitted above a balcony railing.',
+    image: '/images/projects/project-01.jpg',
+    alt: 'Ceiling cloth hanger and balcony installation',
+  },
+  {
+    number: '03',
+    title: 'Everyday drying space',
+    copy: 'Make use of overhead space while keeping the balcony floor open.',
+    image: '/images/projects/project-02.jpg',
+    alt: 'Balcony with an overhead cloth drying rack',
+  },
+]
+
 export default function ClothHangersPage() {
   return (
     <main className="cloth-hangers-page">
-      <ServiceData path="/cloth-hangers" name="Cloth drying hanger installation" />
       <header className="site-header">
-        <Link className="brand" href="/" aria-label="Vizag Invisible Grills home"><SiteImage className="brand-mark" src="/images/prasad-enterprises-logo.png" alt="Vizag Invisible Grills" /><span><strong>VIZAG</strong><small>INVISIBLE GRILLS</small></span></Link>
+        <Link className="brand" href="/" aria-label="Vizag Invisible Grills home"><img className="brand-mark" src="/images/prasad-enterprises-logo.png" alt="Vizag Invisible Grills" /><span><strong>VIZAG</strong><small>INVISIBLE GRILLS</small></span></Link>
         <Link className="header-cta" href="/#contact">Get a free quote <Arrow /></Link>
       </header>
 
@@ -47,24 +69,33 @@ export default function ClothHangersPage() {
         <div className="cloth-hero-overlay" />
         <div className="cloth-hero-content">
           <div className="eyebrow light"><span /> CLOTH HANGERS · VIZAG</div>
-          <h1>Cloth drying hangers<br /><em>in Visakhapatnam.</em></h1>
-          <p>Prasad Enterprises installs ceiling-mounted and wall-mounted cloth drying hangers in Visakhapatnam and across Andhra Pradesh. Choose a system for your balcony or utility area.</p>
+          <h1>Smart storage for<br /><em>everyday living.</em></h1>
+          <p>Clean, durable cloth hanger systems that bring order to balconies, wardrobes and service spaces without cluttering the room.</p>
           <div className="hero-actions"><Link className="button button-saffron" href="/#contact">Plan your storage <Arrow /></Link><Link className="text-link light-link" href="/">Back to home <Arrow /></Link></div>
         </div>
         <div className="image-caption"><span>Cloth hanger systems</span><span>Organised by design</span></div>
       </section>
 
-
-      <section className="cloth-benefits section-pad scroll-reveal">
-        <div className="section-heading"><div><div className="section-kicker">WHY VIZAG HANGERS</div><h2>Built for real homes.<br /><em>Made to last.</em></h2></div><p>Functional storage with a considered finish for homes and service spaces.</p></div>
-        <div className="cloth-benefit-grid">{benefits.map(([number, title, copy]) => <div key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></div>)}</div>
-      </section>
-
       <section className="cloth-installation section-pad scroll-reveal">
+        <div className="section-heading">
+          <div>
+            <div className="section-kicker">EXPLORE CLOTH HANGER SYSTEMS</div>
+            <h2>
+              Make room for
+              <br />
+              <em>everyday living.</em>
+            </h2>
+          </div>
+          <p>
+            Browse our wall-mount and ceiling-mount cloth hanger options for
+            practical, space-saving drying at home.
+          </p>
+        </div>
+
         {mountOptions.map((option) => (
           <article key={option.title} className="cloth-install-item scroll-reveal">
             <div className="cloth-install-media">
-              <SiteImage src={option.image} alt={option.alt} />
+              <img src={option.image} alt={option.alt} />
             </div>
             <div className="cloth-install-copy">
               <div className="section-kicker">{option.title.toUpperCase()} · SIZES</div>
@@ -80,25 +111,57 @@ export default function ClothHangersPage() {
         ))}
       </section>
 
-      
+      <section
+        className="details-uses section-pad scroll-reveal"
+        id="cloth-hanger-gallery"
+      >
+        <div className="section-heading">
+          <div>
+            <div className="section-kicker">CLOTH HANGER INSTALLATIONS</div>
+            <h2>
+              More room to dry.
+              <br />
+              <em>Less in your way.</em>
+            </h2>
+          </div>
+          <p>
+            See how ceiling-mounted drying systems make everyday balcony
+            spaces more useful.
+          </p>
+        </div>
+
+        <div className="details-use-grid">
+          {installationPhotos.map((photo) => (
+            <div key={photo.number}>
+              <span>{photo.number}</span>
+              <img src={photo.image} alt={photo.alt} />
+              <h3>{photo.title}</h3>
+              <p>{photo.copy}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="cloth-benefits section-pad scroll-reveal">
+        <div className="section-heading"><div><div className="section-kicker">WHY VIZAG HANGERS</div><h2>Built for real homes.<br /><em>Made to last.</em></h2></div><p>Functional storage with a considered finish for homes and service spaces.</p></div>
+        <div className="cloth-benefit-grid">{benefits.map(([number, title, copy]) => <div key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></div>)}</div>
+      </section>
 
       <section className="details-cta section-pad scroll-reveal"><div><div className="section-kicker light">READY TO ORGANISE</div><h2>Let’s design<br /><em>your storage.</em></h2><p>Tell us where you want the system installed and we will recommend the most practical and durable hanger layout.</p><Link className="button button-saffron" href="/#contact">Get a free quote <Arrow /></Link></div><Link className="text-link light-link" href="/">Return to Vizag Invisible Grills <Arrow /></Link></section>
-      <InstallationGuide kind="hangers" />
-      <ServiceCoverage />
       <div className="site-copyright-bar">© 2026 Vizag Invisible Grills · All rights reserved. Images, designs and website content may not be reproduced without permission.</div>
     
       {/* FLOATING SOCIAL MEDIA BUTTONS */}
       <div className="floating-socials" aria-label="Social media links">
         <a href="https://wa.me/917013378477" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp" className="floating-social">
-          <SiteImage src="/images/home/whatsapp.png" alt="WhatsApp" />
+          <img src="/images/home/whatsapp.png" alt="WhatsApp" />
           <span className="floating-tooltip">WhatsApp</span>
         </a>
         <a href="https://www.instagram.com/prasadorrupula?stkn=aWcyN2U0NTY5Ymc1" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram" className="floating-social">
-          <SiteImage src="/images/home/insta.png" alt="Instagram" />
+          <img src="/images/home/insta.png" alt="Instagram" />
           <span className="floating-tooltip">Instagram</span>
         </a>
         <a href="https://www.facebook.com/profile.php?id=61594490063217&mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook" className="floating-social">
-          <SiteImage src="/images/home/facebook.png" alt="Facebook" />
+          <img src="/images/home/facebook.png" alt="Facebook" />
           <span className="floating-tooltip">Facebook</span>
         </a>
       </div>
