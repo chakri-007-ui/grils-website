@@ -4382,6 +4382,16 @@ img {
   filter: saturate(1.04) contrast(1.03);
 }
 
+.invisible-grills-page .ig-editorial-media img {
+  object-fit: contain;
+  object-position: center top;
+}
+
+.invisible-grills-page .ig-editorial-media:hover img {
+  transform: none;
+  filter: none;
+}
+
 .project-window-image::after,
 .cricket-type-card::after,
 .cricket-material-card::after,
@@ -6053,6 +6063,16 @@ section.scroll-reveal,
   background-position: center 54%;
 }
 
+.crystal-doors-page .details-hero {
+  background:
+    linear-gradient(
+      105deg,
+      rgba(8,39,43,0.98) 0%,
+      rgba(12,55,59,0.94) 48%,
+      rgba(16,59,64,0.78) 100%
+    );
+}
+
 @media (max-width: 1000px) {
   .iron-grills-page .ig-editorial-media {
     height: 420px;
@@ -6235,68 +6255,3 @@ section.scroll-reveal,
     padding: 12px 14px;
   }
 }
-
-/* Statewide service information */
-.service-coverage {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  gap: 3rem;
-  border-top: 1px solid var(--line);
-  background: var(--paper-2);
-}
-.service-coverage h2 { font-size: clamp(2rem, 4vw, 3.5rem); margin: 1rem 0; }
-.service-coverage p, .coverage-intro > p, .coverage-service-grid p, .coverage-steps li, .coverage-faq p { line-height: 1.8; max-width: 68ch; }
-.coverage-links { display: grid; align-content: center; gap: 1.25rem; }
-.coverage-links a { text-decoration: underline; text-underline-offset: 5px; }
-.coverage-intro { padding-top: 10rem; }
-.coverage-intro h1 { font-size: clamp(2.2rem, 5vw, 4.5rem); max-width: 21ch; line-height: 1.1; margin: 1.5rem 0; }
-.coverage-intro h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); margin: 1.5rem 0 1rem; }
-.coverage-breadcrumb { margin-bottom: 2rem; }
-.coverage-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 3rem 0; }
-.coverage-service-grid article { border-top: 1px solid var(--line); padding-top: 1rem; }
-.coverage-steps { padding-left: 1.3rem; }
-.coverage-steps li { margin-bottom: 1rem; }
-.coverage-faq { margin-top: 4rem; }
-.coverage-faq details { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
-.coverage-faq summary { cursor: pointer; font-weight: 600; }
-@media (max-width: 760px) {
-  .service-coverage, .coverage-service-grid { grid-template-columns: 1fr; gap: 2rem; }
-}
-
-/* Service planning information and related links */
-.installation-guide { background: var(--paper); }
-.installation-guide > h2 { font-size: clamp(1.9rem, 3.6vw, 3rem); max-width: 28ch; line-height: 1.15; margin: 1.5rem 0; }
-.installation-guide p, .installation-guide-grid p { line-height: 1.85; max-width: 70ch; }
-.guide-intro { font-size: 1.08rem; }
-.installation-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; margin: 3rem 0; }
-.installation-guide-grid h3 { font-size: 1.4rem; line-height: 1.25; margin-bottom: 1rem; }
-.installation-guide .coverage-faq { margin: 1.5rem 0 2rem; }
-.net-guide-hero { max-width: 980px; margin: 2rem 0; }
-.net-guide-hero img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; background: var(--paper-2); }
-.net-related { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 3rem; }
-.net-related a { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 760px) { .installation-guide-grid { grid-template-columns: 1fr; } }
-
-.area-location {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem 3rem;
-  margin: 3rem 0;
-  padding: clamp(1.25rem, 4vw, 2.5rem);
-  background: var(--paper-2);
-}
-.area-location h2 { margin-top: 0; }
-.area-location p { line-height: 1.7; margin-bottom: 1.5rem; }
-.area-enquiry { display: grid; align-content: start; gap: .6rem; min-width: 0; }
-.area-enquiry label { font-weight: 600; }
-.area-enquiry input, .area-enquiry select {
-  width: 100%;
-  margin-bottom: .6rem;
-  padding: .75rem;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  font: inherit;
-}
-.area-enquiry .button { justify-self: start; }
-@media (max-width: 760px) { .area-location { grid-template-columns: 1fr; } }
