@@ -1,11 +1,11 @@
 import Link from 'next/link'
-import { InstallationGuide } from '@/components/installation-guide'
-import { SiteImage } from '@/components/site-image'
-import { pageMetadata } from '@/lib/seo'
-import { ServiceData } from '@/components/structured-data'
-import { ServiceCoverage } from '@/components/service-coverage'
+import type { Metadata } from 'next'
 
-export const metadata = pageMetadata('/invisible-grills')
+export const metadata: Metadata = {
+  title: 'Invisible Grills | Vizag Invisible Grills',
+  description:
+    'Invisible grills for balconies, windows and staircases by Vizag Invisible Grills.',
+}
 
 function Arrow() {
   return <span aria-hidden="true">↗</span>
@@ -31,8 +31,7 @@ const details = [
 
 export default function InvisibleGrillsPage() {
   return (
-    <main className="details-page">
-      <ServiceData path="/invisible-grills" name="Invisible grill installation" />
+    <main className="details-page invisible-grills-page">
 
       {/* TOP BAR */}
      
@@ -44,7 +43,7 @@ export default function InvisibleGrillsPage() {
           href="/"
           aria-label="Vizag Invisible Grills home"
         >
-          <SiteImage
+          <img
             className="brand-mark"
             src="/images/prasad-enterprises-logo.png"
             alt="Vizag Invisible Grills"
@@ -61,6 +60,7 @@ export default function InvisibleGrillsPage() {
           <a href="#systems">Systems</a>
           <a href="#why">Why invisible</a>
           <a href="#spaces">Applications</a>
+          <a href="#gallery">Gallery</a>
         </nav>
 
         <Link
@@ -87,15 +87,15 @@ export default function InvisibleGrillsPage() {
           </div>
 
           <h1>
-            Invisible grills
+            Protection that
             <br />
-            <em>in Visakhapatnam.</em>
+            <em>keeps the view.</em>
           </h1>
 
           <p>
-            Prasad Enterprises installs invisible grills for balconies,
-            windows and staircases in Visakhapatnam and across Andhra Pradesh.
-            Explore cable options and request a measurement visit.
+            Invisible grills are a quiet layer of safety for balconies,
+            windows and staircases. Strong where it matters, discreet
+            everywhere else.
           </p>
 
           <div className="hero-actions">
@@ -123,6 +123,121 @@ export default function InvisibleGrillsPage() {
         </div>
       </section>
 
+      {/* APPLICATIONS */}
+      <section
+        className="details-uses section-pad scroll-reveal"
+        id="spaces"
+      >
+        <div className="section-heading">
+          <div>
+            <div className="section-kicker">MADE FOR EVERYDAY SPACES</div>
+            <h2>
+              One system.
+              <br />
+              <em>Many ways to live.</em>
+            </h2>
+          </div>
+          <p>
+            From a high-rise balcony to a quiet staircase, we fit protection
+            around the way your home already works.
+          </p>
+        </div>
+
+        <div className="details-use-grid">
+          <div>
+            <span>01</span>
+            <img
+              src="/images/invisible-grills/use-balcony.png"
+              alt="Invisible grills installed across a balcony"
+            />
+            <h3>Balconies</h3>
+            <p>
+              Enjoy open air and wide views with a subtle child- and pet-safe
+              barrier.
+            </p>
+          </div>
+
+          <div>
+            <span>02</span>
+            <img
+              src="/images/invisible-grills/use-window.png"
+              alt="Invisible grills installed across an open passage"
+            />
+            <h3>Windows</h3>
+            <p>
+              Add confidence to open windows without blocking light or
+              ventilation.
+            </p>
+          </div>
+
+          <div>
+            <span>03</span>
+            <img
+              src="/images/invisible-grills/use-staircase.png"
+              alt="Invisible grill system detail"
+            />
+            <h3>Staircases</h3>
+            <p>
+              Follow the lines of your staircase with a neat,
+              low-visual-impact finish.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* INSTALLATION GALLERY */}
+      <section
+        className="details-uses section-pad scroll-reveal"
+        id="gallery"
+      >
+        <div className="section-heading">
+          <div>
+            <div className="section-kicker">INVISIBLE GRILL INSTALLATIONS</div>
+            <h2>
+              Protection that
+              <br />
+              <em>keeps the view.</em>
+            </h2>
+          </div>
+          <p>
+            Take a closer look at invisible grill installations for balconies
+            and open spaces.
+          </p>
+        </div>
+
+        <div className="details-use-grid">
+          <div>
+            <span>01</span>
+            <img
+              src="/images/invisible-grills/hero-reference.jpg"
+              alt="Invisible grills fitted across a spacious apartment balcony"
+            />
+            <h3>Open balconies</h3>
+            <p>Enjoy the view with a discreet cable safety system.</p>
+          </div>
+
+          <div>
+            <span>02</span>
+            <img
+              src="/images/invisible-grills/feature-finish.jpg"
+              alt="Close view of invisible grill cables installed across a balcony"
+            />
+            <h3>Clean finish</h3>
+            <p>Fine stainless-steel lines blend into your space.</p>
+          </div>
+
+          <div>
+            <span>03</span>
+            <img
+              src="/images/projects/project-04.jpg"
+              alt="Invisible grill cables fitted around a corner balcony"
+            />
+            <h3>Corner spaces</h3>
+            <p>Custom-fitted protection follows the shape of your balcony.</p>
+          </div>
+        </div>
+      </section>
+
       {/* PRODUCT SYSTEMS */}
       <section
         className="ig-editorial-showcase scroll-reveal"
@@ -143,16 +258,10 @@ export default function InvisibleGrillsPage() {
         {/* 2.5 MM */}
         <article className="ig-editorial-row scroll-reveal">
           <div className="ig-editorial-media">
-            <span className="wire-number">01</span>
-
-            <SiteImage
+            <img
               src="/images/invisible-grills/wire-2-5mm.png"
               alt="2.5 mm invisible grill wire"
             />
-
-            <div className="wire-label">
-              2.5 MM
-            </div>
           </div>
 
           <div className="ig-editorial-copy">
@@ -239,32 +348,20 @@ export default function InvisibleGrillsPage() {
           </div>
 
           <div className="ig-editorial-media">
-            <span className="wire-number">02</span>
-
-            <SiteImage
+            <img
               src="/images/invisible-grills/wire-3mm.png"
               alt="3 mm invisible grill wire"
             />
-
-            <div className="wire-label">
-              3 MM
-            </div>
           </div>
         </article>
 
         {/* 2 MM */}
         <article className="ig-editorial-row scroll-reveal">
           <div className="ig-editorial-media">
-            <span className="wire-number">03</span>
-
-            <SiteImage
+            <img
               src="/images/invisible-grills/wire-2mm.png"
               alt="2 mm invisible grill wire"
             />
-
-            <div className="wire-label">
-              2 MM
-            </div>
           </div>
 
           <div className="ig-editorial-copy">
@@ -336,7 +433,7 @@ export default function InvisibleGrillsPage() {
       {/* FEATURE */}
       <section className="feature-split section-pad scroll-reveal">
         <div className="feature-split-image">
-          <SiteImage
+          <img
             src="/images/invisible-grills/feature-finish.jpg"
             alt="Invisible grill system with slim protective cables and open balcony"
           />
@@ -374,81 +471,6 @@ export default function InvisibleGrillsPage() {
               across Vizag
             </li>
           </ul>
-        </div>
-      </section>
-
-      {/* APPLICATIONS */}
-      <section
-        className="details-uses section-pad scroll-reveal"
-        id="spaces"
-      >
-        <div className="section-heading">
-          <div>
-            <div className="section-kicker">
-              MADE FOR EVERYDAY SPACES
-            </div>
-
-            <h2>
-              One system.
-              <br />
-              <em>Many ways to live.</em>
-            </h2>
-          </div>
-
-          <p>
-            From a high-rise balcony to a quiet staircase, we fit
-            protection around the way your home already works.
-          </p>
-        </div>
-
-        <div className="details-use-grid">
-          <div>
-            <span>01</span>
-
-            <SiteImage
-              src="/images/invisible-grills/use-balcony.png"
-              alt="Invisible grills installed across a balcony"
-            />
-
-            <h3>Balconies</h3>
-
-            <p>
-              Enjoy open air and wide views with a subtle child- and
-              pet-safe barrier.
-            </p>
-          </div>
-
-          <div>
-            <span>02</span>
-
-            <SiteImage
-              src="/images/invisible-grills/use-window.png"
-              alt="Invisible grills installed across an open passage"
-            />
-
-            <h3>Windows</h3>
-
-            <p>
-              Add confidence to open windows without blocking light or
-              ventilation.
-            </p>
-          </div>
-
-          <div>
-            <span>03</span>
-
-            <SiteImage
-              src="/images/invisible-grills/use-staircase.png"
-              alt="Invisible grill system detail"
-            />
-
-            <h3>Staircases</h3>
-
-            <p>
-              Follow the lines of your staircase with a neat,
-              low-visual-impact finish.
-            </p>
-          </div>
         </div>
       </section>
 
@@ -494,24 +516,22 @@ export default function InvisibleGrillsPage() {
       {/* FLOATING SOCIAL MEDIA BUTTONS */}
       <div className="floating-socials" aria-label="Social media links">
         <a href="https://wa.me/917013378477" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp" className="floating-social">
-          <SiteImage src="/images/home/whatsapp.png" alt="WhatsApp" />
+          <img src="/images/home/whatsapp.png" alt="WhatsApp" />
           <span className="floating-tooltip">WhatsApp</span>
         </a>
         <a href="https://www.instagram.com/prasadorrupula?stkn=aWcyN2U0NTY5Ymc1" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram" className="floating-social">
-          <SiteImage src="/images/home/insta.png" alt="Instagram" />
+          <img src="/images/home/insta.png" alt="Instagram" />
           <span className="floating-tooltip">Instagram</span>
         </a>
         <a href="https://www.facebook.com/profile.php?id=61594490063217&mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook" className="floating-social">
-          <SiteImage src="/images/home/facebook.png" alt="Facebook" />
+          <img src="/images/home/facebook.png" alt="Facebook" />
           <span className="floating-tooltip">Facebook</span>
         </a>
       </div>
 
-      <InstallationGuide kind="grills" />
-      <ServiceCoverage />
       <footer className="details-footer">
         <Link className="brand" href="/">
-          <SiteImage
+          <img
             className="brand-mark"
             src="/images/prasad-enterprises-logo.png"
             alt="Vizag Invisible Grills"
